@@ -1,0 +1,16 @@
+# Déploiement « Blueprint » Render : un seul service qui sert l'API et le frontend compilé.
+services:
+  - type: web
+    name: wattwise
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
